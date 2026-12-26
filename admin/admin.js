@@ -11,7 +11,7 @@ const I = { sube: icono('M10 16V4M5 9l5-5 5 5'), baja: icono('M10 4v12M5 11l5 5 
 const lee = (s, k) => { try { return s.getItem(k); } catch { return null; } };
 const pon = (s, k, v) => { try { v == null ? s.removeItem(k) : s.setItem(k, v); } catch {} };
 
-let D = null, base = null, sha = null, tab = 'portada', job = null, nivel = 0, abiertos = new Set(), ocupado = false;
+let D = null, base = null, sha = null, tab = 'portada', job = null, nivel = 0, relacion = null, abiertos = new Set(), ocupado = false;
 const llave = { get: () => lee(sessionStorage, 'llave') || lee(localStorage, 'llave') || '', set(t, fija) { pon(sessionStorage, 'llave', t || null); pon(localStorage, 'llave', fija && t ? t : null); } };
 
 /* ---------- estado ---------- */
@@ -33,7 +33,7 @@ function toca() {
 const web = $('web'); let lista = false, ancho = 1280;
 function envia() {
   if (!lista || !D) return;
-  const vis = D.empleos.filter(e => e.visible !== false), foco = job != null ? vis.indexOf(D.empleos[job]) : -1;
+  const vis = D.empleos.filter(e => e.visible !== false), foco = tab === 'hemeroteca' ? vis.findIndex(e => e.id === relacion) : job != null ? vis.indexOf(D.empleos[job]) : -1;
   web.contentWindow.postMessage({ tipo: 'contenido', datos: copia(D), nivel, foco: foco >= 0 ? foco : null }, '*');
   document.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === nivel));
 }
@@ -64,7 +64,7 @@ const inter = (p, t) => `<label class="sw"><input type="checkbox" role="switch" 
 const mini = k => { const f = MONTAJES.planos[k]; return f ? `<svg viewBox="0 0 120 86" aria-hidden="true">${f().map(e => { const q = e.p.map(([x, y]) => [60 + x * 46, 43 + y * 32]); return (e.l !== 0 ? `<polygon points="${q.join(' ')}" fill="none" stroke="#4fc3ee" stroke-opacity=".6"/>` : '') + q.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.7" fill="#fff"/>`).join(''); }).join('')}</svg>` : ''; };
 
 /* ---------- apartados ---------- */
-const TABS = { portada: 'Portada', nube: 'Nube de puntos', experiencias: 'Experiencias', conexion: 'Conexión' };
+const TABS = { portada: 'Portada', nube: 'Nube de puntos', experiencias: 'Experiencias', hemeroteca: 'Hemeroteca', conexion: 'Conexión' };
 const vistas = {
   portada: () => `<h2>Portada</h2><p class="exp">Lo primero que se ve al entrar.</p>
 ${campo('portada.nombre', 'Nombre', 'En el móvil se parte en dos líneas por el primer espacio.', { req: 1 })}
@@ -87,6 +87,13 @@ ${D.empleos.map((e, i) => e.elementos.length ? `<div class="gr"><h3>${esc(e.nomb
   experiencias: () => job != null ? ficha(job) : `<h2>Experiencias</h2><p class="exp">Salen en este orden, la más reciente arriba.</p>
 ${D.empleos.length ? `<ul class="lista">${D.empleos.map((e, i) => `<li class="${e.visible === false ? 'off' : ''}"><button class="op" data-a="abre" data-i="${i}"><b>${esc(e.nombre || 'Sin nombre')}${e.visible === false ? '<span class="et">Oculta</span>' : ''}</b><small>${esc([e.fechas, e.cargo].filter(Boolean).join(', ')) || 'Sin fechas'}</small></button>${mueve('empleos', i, D.empleos.length, e.nombre)}</li>`).join('')}</ul>` : '<p style="margin-bottom:16px">Todavía no hay ninguna. Añade la primera y aparecerá en la web al publicar.</p>'}
 <button class="b p" data-a="nueva">Añadir experiencia</button>`,
+
+  hemeroteca: () => `<div class="fila" style="margin-bottom:20px"><div class="e"><h2>Hemeroteca</h2><p class="ay" style="font-size:16px">Artículos de prensa. Cada uno sale dentro de su experiencia.</p></div><button class="b p" data-a="articulo">Añadir artículo</button></div>
+${D.hemeroteca.length ? D.hemeroteca.map((x, i) => { const p = 'hemeroteca.' + i, q = id(p + '.experiencia'), hay = D.empleos.some(e => e.id === x.experiencia); return `<div class="caja">
+${campo(p + '.enlace', 'Enlace', '', { tipo: 'url', req: 1 })}
+<label class="f" for="${q}"><span>Experiencia</span><select id="${q}" data-p="${p}.experiencia"><option value="">Elige una experiencia</option>${D.empleos.map(e => `<option value="${esc(e.id)}"${e.id === x.experiencia ? ' selected' : ''}>${esc([e.nombre || 'Sin nombre', e.fechas].filter(Boolean).join(', ') + (e.visible === false ? ' (oculta)' : ''))}</option>`).join('')}</select><small data-sin${hay ? ' hidden' : ''}>Hasta que elijas una, el artículo no sale en la web.</small></label>
+${campo(p + '.titular', 'Titular', 'Opcional. Si lo dejas vacío, se ve el nombre del medio.')}
+<div class="fila" style="margin-bottom:14px"><button class="b no" data-a="quita" data-l="hemeroteca" data-i="${i}">Eliminar</button></div></div>`; }).join('') : '<p>Todavía no hay artículos. Añade el primero con su enlace.</p>'}`,
 
   conexion: () => `<h2>Conexión con GitHub</h2><p class="exp">El panel guarda los cambios en <b>${REPO.dueno}/${REPO.repo}</b> con una llave de acceso tuya.</p>
 ${llave.get() ? `<div class="caja"><p style="margin-bottom:14px"><b>Este navegador tiene una llave guardada.</b></p><div class="fila" style="padding-bottom:14px"><button class="b" data-a="prueba">Comprobar</button><button class="b no" data-a="olvida">Olvidar la llave</button></div></div>` : `<ol class="pasos"><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Crea una llave en GitHub</a> (se llama «fine-grained token»).</li><li>En «Repository access» elige «Only select repositories» y marca <b>${REPO.repo}</b>.</li><li>En «Permissions», pon <b>Contents</b> en «Read and write».</li><li>Genera la llave, cópiala y pégala aquí.</li></ol>
@@ -121,7 +128,7 @@ function dibuja(foco) {
   $('ed').querySelectorAll('details.el').forEach(d => d.addEventListener('toggle', () => { const x = D.empleos[job]?.elementos[d.dataset.k]; if (x) d.open ? abiertos.add(x) : abiertos.delete(x); }));
   if (foco) $(foco)?.focus();
 }
-function va(t, j = null) { tab = t; job = j; if (t === 'portada' || t === 'nube') nivel = 0; if (t === 'experiencias') nivel = 1; dibuja(); document.querySelector('main').scrollTop = 0; envia(); }
+function va(t, j = null) { tab = t; job = j; if (t === 'portada' || t === 'nube') nivel = 0; if (t === 'experiencias' || t === 'hemeroteca') nivel = 1; relacion = null; dibuja(); document.querySelector('main').scrollTop = 0; envia(); }
 
 /* ---------- cambios ---------- */
 $('ed').addEventListener('input', e => {
@@ -131,11 +138,13 @@ $('ed').addEventListener('input', e => {
   if (c.type === 'range') c.parentElement.querySelector('output').textContent = v + (c.dataset.u || '');
   if (p.endsWith('.nombre') && $('tit')) $('tit').textContent = v || 'Nueva experiencia';
   if (p.endsWith('.etiqueta')) c.closest('details').querySelector('summary span').textContent = v || 'Sin etiqueta';
+  if (tab === 'hemeroteca') { const x = D.hemeroteca[p.split('.')[1]]; relacion = x.experiencia; nivel = 1; if (p.endsWith('.experiencia')) c.parentElement.querySelector('[data-sin]').hidden = !!v; }
   if (p === 'experiencia.titulo') nivel = 1; else if (tab === 'portada') nivel = 0;
   toca();
 });
 $('ed').addEventListener('change', e => {
   if (e.target.id === 'arch') return importa(e.target.files[0]);
+  if (e.target.type === 'url') { const v = e.target.value.trim(), n = v && !/^[a-z][a-z0-9+.-]*:/i.test(v) ? 'https://' + v : v; e.target.value = n; fija(e.target.dataset.p, n); e.target.classList.toggle('mal', !enlace(n)); toca(); }
   if (e.target.dataset.p?.endsWith('.visible')) dibuja(e.target.id);
 });
 $('nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) va(b.dataset.tab); });
@@ -144,10 +153,11 @@ $('ed').addEventListener('click', e => {
   const { a, l } = b.dataset, i = +b.dataset.i, L = l && coge(l);
   if (a === 'abre') va('experiencias', i);
   else if (a === 'vuelve') va('experiencias');
-  else if (a === 'nueva') { D.empleos.unshift({ nombre: '', fechas: '', cargo: '', lugar: '', cifra: '', tareas: [], montaje: 'mesas', visible: true, elementos: [] }); toca(); va('experiencias', 0); $('c-empleos-0-nombre').focus(); }
+  else if (a === 'nueva') { D.empleos.unshift({ id: 'e' + Date.now().toString(36), nombre: '', fechas: '', cargo: '', lugar: '', cifra: '', tareas: [], montaje: 'mesas', visible: true, elementos: [] }); toca(); va('experiencias', 0); $('c-empleos-0-nombre').focus(); }
+  else if (a === 'articulo') { D.hemeroteca.unshift({ enlace: '', titular: '', experiencia: '' }); toca(); dibuja('c-hemeroteca-0-enlace'); }
   else if (a === 'nuevo') { const x = { etiqueta: '', titulo: '', cifra: '', texto: '', visible: true, nube: true }, E = D.empleos[job].elementos; E.push(x); abiertos.add(x); toca(); dibuja(`c-empleos-${job}-elementos-${E.length - 1}-etiqueta`); }
   else if (a === 'sube' || a === 'baja1') { const k = i + (a === 'sube' ? -1 : 1); [L[i], L[k]] = [L[k], L[i]]; toca(); dibuja(); const q = [...$('ed').querySelectorAll(`[data-a="${a}"][data-l="${l}"][data-i="${k}"]`)][0]; (q && !q.disabled ? q : $('ed').querySelector(`[data-l="${l}"][data-i="${k}"]:not(:disabled)`))?.focus(); }
-  else if (a === 'quita') { const [x] = L.splice(i, 1), n = x.nombre || x.etiqueta || 'Elemento'; if (l === 'empleos') job = null; toca(); dibuja(); avisa(`«${n}» eliminado`, 'Deshacer', () => { L.splice(Math.min(i, L.length), 0, x); toca(); dibuja(); }); }
+  else if (a === 'quita') { const [x] = L.splice(i, 1), n = x.nombre || x.etiqueta || x.titular || (l === 'hemeroteca' ? 'Artículo' : 'Elemento'); if (l === 'empleos') job = null; toca(); dibuja(); avisa(`«${n}» eliminado`, 'Deshacer', () => { L.splice(Math.min(i, L.length), 0, x); toca(); dibuja(); }); }
   else if (a === 'conecta') { const t = $('tk').value.trim(); if (!t) return $('tk').classList.add('mal'), $('tk').focus(); llave.set(t, $('fijo').checked); prueba(true); }
   else if (a === 'prueba') prueba();
   else if (a === 'olvida') { llave.set(''); dibuja(); avisa('Llave olvidada en este navegador. Para anularla del todo, bórrala en GitHub.'); }
@@ -157,11 +167,14 @@ let tAv;
 function avisa(t, boton, fn) { clearTimeout(tAv); $('avt').textContent = t; $('avb').textContent = boton || 'Cerrar'; $('avb').onclick = () => { $('av').hidden = true; fn?.(); }; $('av').hidden = false; tAv = setTimeout(() => $('av').hidden = true, boton ? 10000 : 7000); }
 
 /* ---------- contenido válido, venga de donde venga ---------- */
+const enlace = t => { try { return /^https?:$/.test(new URL(t).protocol); } catch { return false; } };
 function sanea(d) {
   if (!d || typeof d !== 'object' || !Array.isArray(d.empleos)) throw Error('El archivo no tiene el formato de la web.');
   const s = v => typeof v === 'string' ? v : v == null ? '' : String(v);
-  return { ...d, version: 1, portada: { nombre: '', frase: '', boton: 'Experiencia', botonContacto: 'Contactar', correo: '', ...d.portada }, nube: { puntos: 447, conexiones: 3, brillan: 17, circulos: 6, giro: 10, color1: '#4fc3ee', color2: '#ffffff', mezcla: 71, ...d.nube }, experiencia: { titulo: 'Experiencia', ...d.experiencia },
-    empleos: d.empleos.map(e => ({ ...e, nombre: s(e.nombre), fechas: s(e.fechas), cargo: s(e.cargo), lugar: s(e.lugar), cifra: s(e.cifra), montaje: MONTAJES.planos[e.montaje] ? e.montaje : 'mesas', visible: e.visible !== false, tareas: (Array.isArray(e.tareas) ? e.tareas : []).map(s), elementos: (Array.isArray(e.elementos) ? e.elementos : []).map(x => ({ ...x, etiqueta: s(x.etiqueta), titulo: s(x.titulo), cifra: s(x.cifra), texto: s(x.texto), visible: x.visible !== false, nube: x.nube !== false })) })) };
+  /* cada experiencia lleva un id fijo: así los artículos siguen unidos aunque se reordene o cambie de nombre */
+  const usados = new Set(), ids = d.empleos.map((e, i) => { let n = s(e.id) || 'e' + i; while (usados.has(n)) n += 'x'; usados.add(n); return n; });
+  return { ...d, version: 1, hemeroteca: (Array.isArray(d.hemeroteca) ? d.hemeroteca : []).map(x => ({ enlace: s(x.enlace), titular: s(x.titular), experiencia: s(x.experiencia) })), portada: { nombre: '', frase: '', boton: 'Experiencia', botonContacto: 'Contactar', correo: '', ...d.portada }, nube: { puntos: 447, conexiones: 3, brillan: 17, circulos: 6, giro: 10, color1: '#4fc3ee', color2: '#ffffff', mezcla: 71, ...d.nube }, experiencia: { titulo: 'Experiencia', ...d.experiencia },
+    empleos: d.empleos.map((e, i) => ({ ...e, id: ids[i], nombre: s(e.nombre), fechas: s(e.fechas), cargo: s(e.cargo), lugar: s(e.lugar), cifra: s(e.cifra), montaje: MONTAJES.planos[e.montaje] ? e.montaje : 'mesas', visible: e.visible !== false, tareas: (Array.isArray(e.tareas) ? e.tareas : []).map(s), elementos: (Array.isArray(e.elementos) ? e.elementos : []).map(x => ({ ...x, etiqueta: s(x.etiqueta), titulo: s(x.titulo), cifra: s(x.cifra), texto: s(x.texto), visible: x.visible !== false, nube: x.nube !== false })) })) };
 }
 async function importa(f) { if (!f) return; try { D = sanea(JSON.parse(await f.text())); job = null; toca(); dibuja(); avisa('Archivo cargado. Revísalo y publica cuando quieras.'); } catch (e) { avisa(e instanceof SyntaxError ? 'Ese archivo no es un JSON válido.' : e.message); } }
 
@@ -186,6 +199,7 @@ async function prueba(nueva) {
   catch (e) { if (nueva && [401, 404].includes(e.codigo)) llave.set(''); dibuja(); estado(e.message, 'err'); }
 }
 function falta() {
+  for (const [i, x] of D.hemeroteca.entries()) if (!enlace(x.enlace)) return ['hemeroteca', null, `c-hemeroteca-${i}-enlace`, 'Hay un artículo con el enlace vacío o mal escrito.'];
   if (!D.portada.nombre.trim()) return ['portada', null, 'c-portada-nombre', 'Falta el nombre de la portada.'];
   for (const [i, e] of D.empleos.entries()) {
     if (!e.nombre.trim()) return ['experiencias', i, `c-empleos-${i}-nombre`, 'Hay una experiencia sin empresa.'];
@@ -212,7 +226,7 @@ addEventListener('beforeunload', e => { if (cambiado() && ocupado) e.preventDefa
   try { base = sanea(await (await fetch(root.dataset.contenido, { cache: 'no-cache' })).json()); }
   catch { return estado('No se ha podido leer data/content.json. Recarga la página.', 'err'); }
   D = copia(base);
-  try { const b = JSON.parse(lee(localStorage, 'borrador')); if (b && txt(b.base) === txt(base) && txt(b.D) !== txt(base)) { D = sanea(b.D); avisa('Se han recuperado tus cambios sin publicar.'); } } catch {}
+  try { const b = JSON.parse(lee(localStorage, 'borrador')); if (b && txt(sanea(b.base)) === txt(base) && txt(b.D) !== txt(base)) { D = sanea(b.D); avisa('Se han recuperado tus cambios sin publicar.'); } } catch {}
   web.src = root.dataset.web + '#vista'; dibuja(); toca();
   if (llave.get()) try { await trae(); dibuja(); } catch (e) { estado(e.message, 'err'); }
 })();

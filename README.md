@@ -17,6 +17,7 @@ Web CV con una red de puntos en 3D y un panel para editarla sin tocar código.
 | Portada | Nombre, frase, botones y correo |
 | Nube de puntos | Cantidad, líneas, brillo, velocidad, colores, círculos y qué elementos salen en ellos |
 | Experiencias | Añadir, quitar, ordenar, ocultar y editar; plano de la sala; elementos de cada experiencia |
+| Hemeroteca | Enlaces a prensa, cada uno unido a su experiencia |
 
 Cualquiera puede abrir la página del panel, pero sin una llave con permiso no puede publicar nada.
 
