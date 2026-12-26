@@ -30,6 +30,16 @@ No hay que compilar nada: se sirve la raíz del repositorio tal cual.
 
 - **GitHub Pages:** Settings > Pages > Deploy from a branch > `main` y `/ (root)`. Con el plan gratuito, el repositorio tiene que ser público.
 - **Cloudflare Pages, Netlify o Vercel:** conecta el repositorio, sin comando de compilación.
+- **Unraid:** abre la terminal de Unraid y pega este comando.
+
+  ```
+  docker run -d --name sandra-web --restart unless-stopped -p 8095:80 -p 8096:81 nginx:alpine sh -c 'command -v git >/dev/null || apk add --no-cache git; [ -d /web/.git ] || git clone --depth 1 https://github.com/mavm94/sandra-web /web; exec sh /web/unraid/arranque.sh'
+  ```
+
+  - `http://IP-DE-UNRAID:8095/admin/` es el panel. Este puerto es solo para la red local.
+  - `http://IP-DE-UNRAID:8096` es la web sin el panel. Si la abres a internet, usa este puerto.
+
+  El contenedor descarga los cambios de GitHub cada minuto. Necesita que el repositorio sea público.
 
 ## Verla en local
 
