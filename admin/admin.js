@@ -256,7 +256,8 @@ addEventListener('beforeunload', e => { if (cambiado() && ocupado) e.preventDefa
   try { base = sanea(await (await fetch(root.dataset.contenido, { cache: 'no-cache' })).json()); }
   catch { return estado('No se ha podido leer data/content.json. Recarga la página.', 'err'); }
   D = copia(base);
-  try { const b = JSON.parse(lee(localStorage, 'borrador')); if (b && txt(sanea(b.base)) === txt(base) && txt(b.D) !== txt(base)) { D = sanea(b.D); avisa('Se han recuperado tus cambios sin publicar.'); } } catch {}
+  try { const b = JSON.parse(lee(localStorage, 'borrador')); if (b && txt(sanea(b.base)) === txt(base) && txt(b.D) !== txt(base)) { D = sanea(b.D); avisa('Se han recuperado tus cambios sin publicar.'); }
+    else if (b && txt(sanea(b.D)) !== txt(sanea(b.base))) avisa('Tienes cambios sin publicar hechos sobre una versión anterior.', 'Recuperar', () => { D = sanea(b.D); D.empleos.forEach(e => { const n = base.empleos.find(x => x.id === e.id); if (!e.logo && n?.logo) Object.assign(e, { logo: n.logo, logoBlanco: n.logoBlanco, logoModo: n.logoModo }); }); job = null; toca(); dibuja(); }); } catch {}
   web.src = root.dataset.web + '#vista'; dibuja(); toca();
   if (llave.get()) try { await trae(); dibuja(); } catch (e) { estado(e.message, 'err'); }
 })();
