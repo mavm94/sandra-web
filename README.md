@@ -33,11 +33,11 @@ No hay que compilar nada: se sirve la raíz del repositorio tal cual.
 - **Unraid:** abre la terminal de Unraid y pega este comando.
 
   ```
-  docker run -d --name sandra-web --restart unless-stopped -p 8095:80 -p 8096:81 nginx:alpine sh -c 'command -v git >/dev/null || apk add --no-cache git; [ -d /web/.git ] || git clone --depth 1 https://github.com/mavm94/sandra-web /web; exec sh /web/unraid/arranque.sh'
+  docker run -d --name sandra-web --restart unless-stopped -p 2500:80 -p 2501:81 nginx:alpine sh -c 'command -v git >/dev/null || apk add --no-cache git; [ -d /web/.git ] || git clone --depth 1 https://github.com/mavm94/sandra-web /web; exec sh /web/unraid/arranque.sh'
   ```
 
-  - `http://IP-DE-UNRAID:8095/admin/` es el panel. Este puerto es solo para la red local.
-  - `http://IP-DE-UNRAID:8096` es la web sin el panel. Si la abres a internet, usa este puerto.
+  - `http://IP-DE-UNRAID:2500/admin/` es el panel. Este puerto es solo para la red local.
+  - `http://IP-DE-UNRAID:2501` es la web sin el panel. Si la abres a internet, usa este puerto.
 
   El contenedor descarga los cambios de GitHub cada minuto. Necesita que el repositorio sea público.
 
