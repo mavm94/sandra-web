@@ -1,8 +1,0 @@
-/* Planos de sala: 36 plazas cada uno, en coordenadas de -1 a 1. Los usan la web y el panel.
-   Para añadir uno nuevo: una función aquí y su nombre en `nombres`. */
-window.MONTAJES=(()=>{
-const ring=(x,y,r,n)=>({p:Array.from({length:n},(_,k)=>{const a=k/n*6.283;return[x+Math.cos(a)*r,y+Math.sin(a)*r*1.42]})}),row=(a,b,y,n)=>({p:Array.from({length:n},(_,k)=>[a+(b-a)*k/(n-1),y]),l:0}),col=x=>({p:Array.from({length:6},(_,k)=>[x,-.78+k*.3]),l:0}),box=(x,y,w,h)=>({p:[[x-w,y-h],[x+w,y-h],[x+w,y+h],[x-w,y+h]]});
-const planos={stands:()=>[-.68,0,.68].flatMap(y=>[-.72,0,.72].map(x=>box(x,y,.24,.2))),mesas:()=>[-.5,.5].flatMap(y=>[-.68,0,.68].map(x=>ring(x,y,.23,6))),cena:()=>[-.62,0,.62].flatMap(y=>[row(-.85,.85,y-.15,6),row(-.85,.85,y+.15,6)]),auditorio:()=>[{p:[[-.2,.92],[0,.92],[.2,.92]]},...[[.46,6],[.7,8],[.94,9],[1.18,10]].map(([r,n])=>({p:Array.from({length:n},(_,k)=>{const a=Math.PI*(.1+.8*k/(n-1));return[-Math.cos(a)*r*.8,.92-Math.sin(a)*r*1.5]}),l:0}))],escuela:()=>[0,1,2,3,4,5].map(k=>row(-.8,.8,-.8+k*.32,6)),coctel:()=>[[-.7,-.62],[0,-.72],[.7,-.55],[-.4,0],[.36,.04],[-.75,.6],[-.05,.68],[.62,.62],[.88,.06]].map(([x,y])=>ring(x,y,.12,4)),pasarela:()=>[-1,1].flatMap(d=>[.34,.58,.82].map(x=>col(d*x))),reunion:()=>[{p:Array.from({length:36},(_,k)=>{const s=k<13?[-.9+k*.15,-.62]:k<18?[.9,-.62+(k-12)*.207]:k<31?[.9-(k-18)*.15,.62]:[-.9,.62-(k-30)*.207];return s})}],u:()=>[col(-.8),col(-.5),col(.5),col(.8),row(-.8,.8,.92,12)]};
-const nombres={stands:'Stands de feria',mesas:'Mesas redondas',coctel:'Cóctel',auditorio:'Auditorio',escuela:'Escuela',u:'Mesa en U',cena:'Mesas largas',pasarela:'Pasarela',reunion:'Sala de reuniones'};
-return{planos,nombres};
-})();

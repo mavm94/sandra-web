@@ -61,7 +61,6 @@ const campo = (p, t, ay = '', o = {}) => `<label class="f" for="${id(p)}"><span>
   : `<input id="${id(p)}" data-p="${p}" type="${o.tipo || 'text'}" value="${esc(coge(p))}"${o.req ? ' data-req' : ''} autocomplete="off">`}${ay ? `<small>${ay}</small>` : ''}</label>`;
 const rango = (p, t, a, b, ay, u = '') => `<label class="r" for="${id(p)}"><span>${t}</span><output for="${id(p)}">${esc(coge(p))}${u}</output><input id="${id(p)}" data-p="${p}" data-u="${u}" type="range" min="${a}" max="${b}" value="${esc(coge(p))}"><small>${ay}</small></label>`;
 const inter = (p, t) => `<label class="sw"><input type="checkbox" role="switch" id="${id(p)}" data-p="${p}"${coge(p) !== false ? ' checked' : ''}><span>${t}</span></label>`;
-const mini = k => { const f = MONTAJES.planos[k]; return f ? `<svg viewBox="0 0 120 86" aria-hidden="true">${f().map(e => { const q = e.p.map(([x, y]) => [60 + x * 46, 43 + y * 32]); return (e.l !== 0 ? `<polygon points="${q.join(' ')}" fill="none" stroke="#4fc3ee" stroke-opacity=".6"/>` : '') + q.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.7" fill="#fff"/>`).join(''); }).join('')}</svg>` : ''; };
 
 /* ---------- apartados ---------- */
 const TABS = { portada: 'Portada', nube: 'Nube de puntos', experiencias: 'Experiencias', hemeroteca: 'Hemeroteca', conexion: 'Conexión' };
@@ -110,11 +109,12 @@ function ficha(i) {
   return `<div class="fila" style="margin-bottom:10px"><button class="b" data-a="vuelve">Todas las experiencias</button><span class="e"></span>${inter(p + '.visible', 'Visible en la web')}</div>
 <h2 id="tit" style="margin-bottom:18px">${esc(e.nombre || 'Nueva experiencia')}</h2>
 ${campo(p + '.nombre', 'Empresa', '', { req: 1 })}
+<div class="f"><span>Logo</span><div class="logo">${e.logo ? `<div class="lv${e.logoModo === 'color' ? ' co' : ''}"><img src="${e.logoModo === 'color' ? e.logo : e.logoBlanco}" alt="Logo de ${esc(e.nombre)}"></div>` : ''}<div class="fila"><label class="b" for="lg" tabindex="0">${e.logo ? 'Cambiar logo' : 'Subir logo'}</label><input id="lg" type="file" accept="image/*" hidden>${e.logo ? '<button class="b no" data-a="sinlogo">Quitar</button>' : ''}</div></div>
+${e.logo ? `<fieldset class="modo"><legend>Cómo se ve</legend>${[['blanco', 'En blanco'], ['color', 'Con sus colores, sobre blanco']].map(([k, n]) => `<label><input type="radio" name="modo" id="modo-${k}" value="${k}" data-p="${p}.logoModo"${e.logoModo === k ? ' checked' : ''}>${n}</label>`).join('')}</fieldset>` : '<small>PNG, SVG o JPG. Mejor con fondo transparente o blanco.</small>'}</div>
 <div class="dos">${campo(p + '.fechas', 'Fechas', 'Tal como se leerán: 2024 – 2026.')}${campo(p + '.lugar', 'Lugar')}</div>
 ${campo(p + '.cargo', 'Cargo')}
 ${campo(p + '.tareas', 'Qué hacía', 'Una tarea por línea.', { filas: 5, lineas: 1 })}
 ${campo(p + '.cifra', 'Dato destacado', 'Sale en azul. Por ejemplo: Más de 130 compradores de 25 países.')}
-<fieldset class="sala"><legend>Plano de la sala</legend>${Object.entries(MONTAJES.nombres).map(([k, n]) => `<label><input type="radio" name="sala" value="${k}" data-p="${p}.montaje"${(e.montaje || 'mesas') === k ? ' checked' : ''}>${mini(k)}<span>${n}</span></label>`).join('')}</fieldset>
 <div class="caja"><div class="fila"><h3 class="e">Dentro de esta experiencia</h3><button class="b" data-a="nuevo">Añadir elemento</button></div><p class="ay" style="margin:0 0 14px">Ferias, proyectos o logros. Cada uno es un botón que abre su ficha.</p>
 ${e.elementos.map((x, k) => { const q = `${p}.elementos.${k}`; return `<details class="el" data-k="${k}"${abiertos.has(x) ? ' open' : ''}><summary><span>${esc(x.etiqueta || 'Sin etiqueta')}</span>${x.visible === false ? '<span class="et" style="margin:0">Oculto</span>' : ''}</summary><div>
 <div class="dos">${campo(q + '.etiqueta', 'Texto del botón', 'Corto: dos o tres palabras.', { req: 1 })}${campo(q + '.cifra', 'Dato destacado')}</div>${campo(q + '.titulo', 'Título de la ficha')}${campo(q + '.texto', 'Texto de la ficha', '', { filas: 3 })}
@@ -145,6 +145,8 @@ $('ed').addEventListener('input', e => {
 $('ed').addEventListener('change', e => {
   if (e.target.id === 'arch') return importa(e.target.files[0]);
   if (e.target.type === 'url') { const v = e.target.value.trim(), n = v && !/^[a-z][a-z0-9+.-]*:/i.test(v) ? 'https://' + v : v; e.target.value = n; fija(e.target.dataset.p, n); e.target.classList.toggle('mal', !enlace(n)); toca(); }
+  if (e.target.id === 'lg') return sube(e.target.files[0]);
+  if (e.target.name === 'modo') return dibuja(e.target.id);
   if (e.target.dataset.p?.endsWith('.visible')) dibuja(e.target.id);
 });
 $('nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) va(b.dataset.tab); });
@@ -153,7 +155,8 @@ $('ed').addEventListener('click', e => {
   const { a, l } = b.dataset, i = +b.dataset.i, L = l && coge(l);
   if (a === 'abre') va('experiencias', i);
   else if (a === 'vuelve') va('experiencias');
-  else if (a === 'nueva') { D.empleos.unshift({ id: 'e' + Date.now().toString(36), nombre: '', fechas: '', cargo: '', lugar: '', cifra: '', tareas: [], montaje: 'mesas', visible: true, elementos: [] }); toca(); va('experiencias', 0); $('c-empleos-0-nombre').focus(); }
+  else if (a === 'nueva') { D.empleos.unshift({ id: 'e' + Date.now().toString(36), nombre: '', fechas: '', cargo: '', lugar: '', cifra: '', tareas: [], logo: '', logoBlanco: '', logoModo: 'blanco', visible: true, elementos: [] }); toca(); va('experiencias', 0); $('c-empleos-0-nombre').focus(); }
+  else if (a === 'sinlogo') { const e = D.empleos[job], v = [e.logo, e.logoBlanco]; e.logo = e.logoBlanco = ''; toca(); dibuja(); avisa('Logo quitado', 'Deshacer', () => { [e.logo, e.logoBlanco] = v; toca(); dibuja(); }); }
   else if (a === 'articulo') { D.hemeroteca.unshift({ enlace: '', titular: '', experiencia: '' }); toca(); dibuja('c-hemeroteca-0-enlace'); }
   else if (a === 'nuevo') { const x = { etiqueta: '', titulo: '', cifra: '', texto: '', visible: true, nube: true }, E = D.empleos[job].elementos; E.push(x); abiertos.add(x); toca(); dibuja(`c-empleos-${job}-elementos-${E.length - 1}-etiqueta`); }
   else if (a === 'sube' || a === 'baja1') { const k = i + (a === 'sube' ? -1 : 1); [L[i], L[k]] = [L[k], L[i]]; toca(); dibuja(); const q = [...$('ed').querySelectorAll(`[data-a="${a}"][data-l="${l}"][data-i="${k}"]`)][0]; (q && !q.disabled ? q : $('ed').querySelector(`[data-l="${l}"][data-i="${k}"]:not(:disabled)`))?.focus(); }
@@ -166,7 +169,33 @@ $('ed').addEventListener('click', e => {
 let tAv;
 function avisa(t, boton, fn) { clearTimeout(tAv); $('avt').textContent = t; $('avb').textContent = boton || 'Cerrar'; $('avb').onclick = () => { $('av').hidden = true; fn?.(); }; $('av').hidden = false; tAv = setTimeout(() => $('av').hidden = true, boton ? 10000 : 7000); }
 
+/* ---------- logos: se recortan, se reducen y se prepara una versión blanca para el fondo negro ---------- */
+$('ed').addEventListener('keydown', e => { if (e.target.htmlFor && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); $(e.target.htmlFor).click(); } });
+async function sube(f) {
+  const e = D.empleos[job]; if (!f || !e) return;
+  try {
+    const url = await new Promise((ok, no) => { const r = new FileReader; r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f); });
+    const m = new Image; m.src = url; await m.decode();
+    const w0 = m.naturalWidth || 600, h0 = m.naturalHeight || 300, k = Math.min(/svg/.test(f.type) ? 9 : 1, 1400 / Math.max(w0, h0)), W = Math.max(1, Math.round(w0 * k)), H = Math.max(1, Math.round(h0 * k));
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(m, 0, 0, W, H);
+    const o = x.getImageData(0, 0, W, H), p = o.data, n = W * H, A = new Float32Array(n);
+    /* ¿el logo ya es blanco sobre transparente? */
+    let opaco = 0, luz = 0; for (let i = 0; i < n; i++) if (p[i * 4 + 3] > 128) { opaco++; luz += Math.min(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]); }
+    if (!opaco) throw 0;
+    const claro = opaco < n * .97 && luz / opaco > 225;
+    /* color del fondo: blanco si es transparente; si no, el de las esquinas */
+    const es = [0, W - 1, n - W, n - 1], F = es.every(i => p[i * 4 + 3] > 250) ? [0, 1, 2].map(q => es.map(i => p[i * 4 + q]).sort((a, b) => a - b)[1]) : [255, 255, 255];
+    let max = 0; for (let i = 0; i < n; i++) { const a = p[i * 4 + 3] / 255; let d = a * 255; if (!claro) { d = 0; for (let q = 0; q < 3; q++) d = Math.max(d, Math.abs(p[i * 4 + q] * a + F[q] * (1 - a) - F[q])); } A[i] = d < 14 ? 0 : d; if (d > max) max = d; }
+    let x0 = W, x1 = -1, y0 = H, y1 = -1; for (let i = 0; i < n; i++) if (A[i] > 24) { const a = i % W, b = (i - a) / W; if (a < x0) x0 = a; if (a > x1) x1 = a; if (b < y0) y0 = b; if (b > y1) y1 = b; }
+    if (x1 < 0) throw 0;
+    const blanco = x.createImageData(W, H); for (let i = 0; i < n; i++) { blanco.data.fill(255, i * 4, i * 4 + 3); blanco.data[i * 4 + 3] = Math.min(255, A[i] / max * 255 * 1.25); }
+    const saca = d => { x.putImageData(d, 0, 0); const w = x1 - x0 + 1, h = y1 - y0 + 1, r = Math.min(1, 480 / w, 260 / h), s = document.createElement('canvas'); s.width = Math.max(1, Math.round(w * r)); s.height = Math.max(1, Math.round(h * r)); const g = s.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, x0, y0, w, h, 0, 0, s.width, s.height); return s.toDataURL('image/webp', .9); };
+    e.logoBlanco = saca(blanco); e.logo = saca(o); e.logoModo = 'blanco'; toca(); dibuja();
+  } catch { avisa('No se ha podido leer esa imagen. Prueba con un PNG, un SVG o un JPG.'); }
+}
+
 /* ---------- contenido válido, venga de donde venga ---------- */
+const img = t => /^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(t || '') ? t : '';
 const enlace = t => { try { return /^https?:$/.test(new URL(t).protocol); } catch { return false; } };
 function sanea(d) {
   if (!d || typeof d !== 'object' || !Array.isArray(d.empleos)) throw Error('El archivo no tiene el formato de la web.');
@@ -174,7 +203,7 @@ function sanea(d) {
   /* cada experiencia lleva un id fijo: así los artículos siguen unidos aunque se reordene o cambie de nombre */
   const usados = new Set(), ids = d.empleos.map((e, i) => { let n = s(e.id) || 'e' + i; while (usados.has(n)) n += 'x'; usados.add(n); return n; });
   return { ...d, version: 1, hemeroteca: (Array.isArray(d.hemeroteca) ? d.hemeroteca : []).map(x => ({ enlace: s(x.enlace), titular: s(x.titular), experiencia: s(x.experiencia) })), portada: { nombre: '', frase: '', boton: 'Experiencia', botonContacto: 'Contactar', correo: '', ...d.portada }, nube: { puntos: 447, conexiones: 3, brillan: 17, circulos: 6, giro: 10, color1: '#4fc3ee', color2: '#ffffff', mezcla: 71, ...d.nube }, experiencia: { titulo: 'Experiencia', ...d.experiencia },
-    empleos: d.empleos.map((e, i) => ({ ...e, id: ids[i], nombre: s(e.nombre), fechas: s(e.fechas), cargo: s(e.cargo), lugar: s(e.lugar), cifra: s(e.cifra), montaje: MONTAJES.planos[e.montaje] ? e.montaje : 'mesas', visible: e.visible !== false, tareas: (Array.isArray(e.tareas) ? e.tareas : []).map(s), elementos: (Array.isArray(e.elementos) ? e.elementos : []).map(x => ({ ...x, etiqueta: s(x.etiqueta), titulo: s(x.titulo), cifra: s(x.cifra), texto: s(x.texto), visible: x.visible !== false, nube: x.nube !== false })) })) };
+    empleos: d.empleos.map(({ montaje, ...e }, i) => ({ ...e, id: ids[i], nombre: s(e.nombre), fechas: s(e.fechas), cargo: s(e.cargo), lugar: s(e.lugar), cifra: s(e.cifra), logo: img(e.logo), logoBlanco: img(e.logoBlanco), logoModo: e.logoModo === 'color' ? 'color' : 'blanco', visible: e.visible !== false, tareas: (Array.isArray(e.tareas) ? e.tareas : []).map(s), elementos: (Array.isArray(e.elementos) ? e.elementos : []).map(x => ({ ...x, etiqueta: s(x.etiqueta), titulo: s(x.titulo), cifra: s(x.cifra), texto: s(x.texto), visible: x.visible !== false, nube: x.nube !== false })) })) };
 }
 async function importa(f) { if (!f) return; try { D = sanea(JSON.parse(await f.text())); job = null; toca(); dibuja(); avisa('Archivo cargado. Revísalo y publica cuando quieras.'); } catch (e) { avisa(e instanceof SyntaxError ? 'Ese archivo no es un JSON válido.' : e.message); } }
 
@@ -209,6 +238,7 @@ function falta() {
 async function publica(encima) {
   const f = falta(); if (f) { va(f[0], f[1]); $(f[2])?.classList.add('mal'); $(f[2])?.focus(); return avisa(f[3]); }
   if (!llave.get()) { va('conexion'); return avisa('Para publicar, conecta primero el panel con GitHub.'); }
+  if (JSON.stringify(D, null, 2).length > 950000) return avisa('El contenido pesa demasiado. Quita algún logo y prueba otra vez.');
   ocupado = true; estado('Publicando');
   try {
     const r = await remoto();
