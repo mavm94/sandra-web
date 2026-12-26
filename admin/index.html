@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" data-web="../index.html" data-contenido="../data/content.json">
+<head>
+<meta charset="utf-8">
+<title>Panel de la web de Sandra</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+  <h1>Web de Sandra</h1>
+  <span id="est" role="status">Cargando</span>
+  <button class="b" id="ver" aria-pressed="false">Vista previa</button>
+  <button class="b" id="desc" disabled>Descartar</button>
+  <button class="b p" id="pub" disabled>Publicar</button>
+</header>
+<main>
+  <nav aria-label="Apartados" id="nav"></nav>
+  <div id="ed"></div>
+</main>
+<section id="prev" aria-label="Vista previa">
+  <div class="bar"><button data-n="0" aria-pressed="true">Portada</button><button data-n="1" aria-pressed="false">Experiencia</button><i></i><button data-t="1280" aria-pressed="true">Ordenador</button><button data-t="390" aria-pressed="false">Móvil</button></div>
+  <div id="caja"><iframe id="web" title="Vista previa de la web"></iframe></div>
+</section>
+<div id="av" role="status" hidden><span id="avt"></span><button id="avb"></button></div>
+<script src="../js/montajes.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

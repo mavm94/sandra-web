@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "portada": {
+    "nombre": "Sandra Mariña",
+    "frase": "Ferias, congresos y eventos en la Costa del Sol",
+    "boton": "Experiencia",
+    "botonContacto": "Contactar",
+    "correo": "smarinave@icloud.com"
+  },
+  "nube": {
+    "puntos": 447,
+    "conexiones": 3,
+    "brillan": 17,
+    "circulos": 6,
+    "giro": 10,
+    "color1": "#4fc3ee",
+    "color2": "#ffffff",
+    "mezcla": 71
+  },
+  "experiencia": {
+    "titulo": "Experiencia"
+  },
+  "empleos": [
+    {
+      "nombre": "FYCMA",
+      "fechas": "2024 – 2026",
+      "cargo": "Ejecutiva de Ferias e Internacionalización",
+      "lugar": "Málaga",
+      "cifra": "Más de 130 compradores de 25 países",
+      "tareas": [
+        "Captación de clientes y eventos, cotización de espacios y propuestas a medida",
+        "Ocho misiones comerciales inversas con Andalucía TRADE",
+        "Supervisión de las ferias y control de calidad posterior"
+      ],
+      "montaje": "stands",
+      "visible": true,
+      "elementos": [
+        {
+          "etiqueta": "8 misiones inversas",
+          "titulo": "Ocho misiones comerciales inversas",
+          "cifra": "Más de 130 compradores de 25 países",
+          "texto": "Con Andalucía TRADE. Llevó la agenda B2B, la logística, los traslados y el alojamiento.",
+          "visible": true,
+          "nube": true
+        },
+        {
+          "etiqueta": "Venta de espacios",
+          "titulo": "Captación y venta de espacios",
+          "cifra": "",
+          "texto": "Búsqueda de clientes y eventos, cotización de espacios y propuestas a medida.",
+          "visible": true,
+          "nube": true
+        },
+        {
+          "etiqueta": "Feria 1",
+          "titulo": "Feria 1, por completar",
+          "cifra": "",
+          "texto": "Aquí irá el nombre de la feria, el año y qué hizo Sandra en ella.",
+          "visible": false,
+          "nube": true
+        },
+        {
+          "etiqueta": "Feria 2",
+          "titulo": "Feria 2, por completar",
+          "cifra": "",
+          "texto": "Aquí irá el nombre de la feria, el año y qué hizo Sandra en ella.",
+          "visible": false,
+          "nube": true
+        },
+        {
+          "etiqueta": "Feria 3",
+          "titulo": "Feria 3, por completar",
+          "cifra": "",
+          "texto": "Aquí irá el nombre de la feria, el año y qué hizo Sandra en ella.",
+          "visible": false,
+          "nube": true
+        },
+        {
+          "etiqueta": "Feria 4",
+          "titulo": "Feria 4, por completar",
+          "cifra": "",
+          "texto": "Aquí irá el nombre de la feria, el año y qué hizo Sandra en ella.",
+          "visible": false,
+          "nube": true
+        },
+        {
+          "etiqueta": "Feria 5",
+          "titulo": "Feria 5, por completar",
+          "cifra": "",
+          "texto": "Aquí irá el nombre de la feria, el año y qué hizo Sandra en ella.",
+          "visible": false,
+          "nube": true
+        },
+        {
+          "etiqueta": "Feria 6",
+          "titulo": "Feria 6, por completar",
+          "cifra": "",
+          "texto": "Aquí irá el nombre de la feria, el año y qué hizo Sandra en ella.",
+          "visible": false,
+          "nube": true
+        },
+        {
+          "etiqueta": "Feria 7",
+          "titulo": "Feria 7, por completar",
+          "cifra": "",
+          "texto": "Aquí irá el nombre de la feria, el año y qué hizo Sandra en ella.",
+          "visible": false,
+          "nube": true
+        },
+        {
+          "etiqueta": "Feria 8",
+          "titulo": "Feria 8, por completar",
+          "cifra": "",
+          "texto": "Aquí irá el nombre de la feria, el año y qué hizo Sandra en ella.",
+          "visible": false,
+          "nube": true
+        },
+        {
+          "etiqueta": "Feria 9",
+          "titulo": "Feria 9, por completar",
+          "cifra": "",
+          "texto": "Aquí irá el nombre de la feria, el año y qué hizo Sandra en ella.",
+          "visible": false,
+          "nube": true
+        },
+        {
+          "etiqueta": "Feria 10",
+          "titulo": "Feria 10, por completar",
+          "cifra": "",
+          "texto": "Aquí irá el nombre de la feria, el año y qué hizo Sandra en ella.",
+          "visible": false,
+          "nube": true
+        }
+      ]
+    },
+    {
+      "nombre": "Antojo Málaga",
+      "fechas": "2023 – 2024",
+      "cargo": "Sales Manager",
+      "lugar": "Málaga",
+      "cifra": "Más de 100 eventos en 16 meses",
+      "tareas": [
+        "Ciclo completo de venta, del primer contacto al contrato",
+        "Diseño de menús y experiencias con cocina y operaciones"
+      ],
+      "montaje": "mesas",
+      "visible": true,
+      "elementos": [
+        {
+          "etiqueta": "+100 eventos",
+          "titulo": "Más de cien eventos en 16 meses",
+          "cifra": "Más de 6 al mes, de media",
+          "texto": "Privados y corporativos. Los vendió, los organizó y los supervisó en la sala.",
+          "visible": true,
+          "nube": true
+        },
+        {
+          "etiqueta": "Menús a medida",
+          "titulo": "Menús y experiencias",
+          "cifra": "",
+          "texto": "Diseñó con el equipo de cocina y operaciones la propuesta de cada evento.",
+          "visible": true,
+          "nube": true
+        }
+      ]
+    },
+    {
+      "nombre": "The Beach Club Higuerón",
+      "fechas": "2021 – 2023",
+      "cargo": "Sales Manager",
+      "lugar": "Málaga",
+      "cifra": "",
+      "tareas": [
+        "Eventos corporativos, incentivos, grupos VIP y celebraciones",
+        "Contratos de audiovisuales, montaje, decoración y animación"
+      ],
+      "montaje": "coctel",
+      "visible": true,
+      "elementos": [
+        {
+          "etiqueta": "Incentivos y VIP",
+          "titulo": "Eventos corporativos, incentivos y grupos VIP",
+          "cifra": "",
+          "texto": "Venta de zonas VIP y eventos a pie de playa, coordinados con cocina, sala y operaciones.",
+          "visible": true,
+          "nube": true
+        },
+        {
+          "etiqueta": "Producción",
+          "titulo": "Producción con proveedores",
+          "cifra": "",
+          "texto": "Negoció los contratos de audiovisuales, montaje, decoración y animación.",
+          "visible": true,
+          "nube": true
+        }
+      ]
+    },
+    {
+      "nombre": "Empresa por completar",
+      "fechas": "2020 – 2021",
+      "cargo": "Cargo por completar",
+      "lugar": "Ciudad",
+      "cifra": "",
+      "tareas": [
+        "Aquí irá la primera tarea o el primer logro",
+        "Aquí irá el segundo"
+      ],
+      "montaje": "escuela",
+      "visible": false,
+      "elementos": []
+    },
+    {
+      "nombre": "Palacio de la Costa del Sol",
+      "fechas": "2009 – 2020",
+      "cargo": "Comercial y Promoción MICE",
+      "lugar": "Torremolinos",
+      "cifra": "317 compradores de 38 países",
+      "tareas": [
+        "Captación de expositores y de compradores internacionales",
+        "Nueve misiones internacionales con visitas de inspección",
+        "Acuerdos con cadenas hoteleras y agencias de viajes"
+      ],
+      "montaje": "auditorio",
+      "visible": true,
+      "elementos": [
+        {
+          "etiqueta": "9 misiones",
+          "titulo": "Nueve misiones internacionales",
+          "cifra": "317 compradores de 38 países",
+          "texto": "Organizó el alojamiento, los traslados y las reservas de cada grupo.",
+          "visible": true,
+          "nube": true
+        },
+        {
+          "etiqueta": "Expositores",
+          "titulo": "Captación de expositores",
+          "cifra": "",
+          "texto": "Planificó y ejecutó las estrategias para atraer expositores a las ferias de la Costa del Sol.",
+          "visible": true,
+          "nube": true
+        },
+        {
+          "etiqueta": "Delegaciones VIP",
+          "titulo": "Delegaciones y visitas de inspección",
+          "cifra": "",
+          "texto": "Recibió a delegaciones VIP y coordinó visitas para agencias, organizadores y empresas.",
+          "visible": true,
+          "nube": true
+        },
+        {
+          "etiqueta": "Acuerdos hoteleros",
+          "titulo": "Acuerdos con hoteles y agencias",
+          "cifra": "",
+          "texto": "Negoció y mantuvo acuerdos con cadenas hoteleras, agencias de viajes y otros proveedores de la zona.",
+          "visible": true,
+          "nube": true
+        }
+      ]
+    },
+    {
+      "nombre": "Empresa por completar",
+      "fechas": "2006 – 2009",
+      "cargo": "Cargo por completar",
+      "lugar": "Ciudad",
+      "cifra": "",
+      "tareas": [
+        "Aquí irá la primera tarea o el primer logro",
+        "Aquí irá el segundo"
+      ],
+      "montaje": "u",
+      "visible": false,
+      "elementos": []
+    },
+    {
+      "nombre": "Destinations Worldwide",
+      "fechas": "2005 – 2006",
+      "cargo": "",
+      "lugar": "Madrid",
+      "cifra": "",
+      "tareas": [],
+      "montaje": "cena",
+      "visible": true,
+      "elementos": []
+    },
+    {
+      "nombre": "Empresa por completar",
+      "fechas": "2003 – 2005",
+      "cargo": "Cargo por completar",
+      "lugar": "Ciudad",
+      "cifra": "",
+      "tareas": [
+        "Aquí irá la primera tarea o el primer logro",
+        "Aquí irá el segundo"
+      ],
+      "montaje": "pasarela",
+      "visible": false,
+      "elementos": []
+    },
+    {
+      "nombre": "Ford",
+      "fechas": "1996 – 2003",
+      "cargo": "Gerente de Ventas",
+      "lugar": "Valencia, Venezuela",
+      "cifra": "",
+      "tareas": [],
+      "montaje": "reunion",
+      "visible": true,
+      "elementos": []
+    },
+    {
+      "nombre": "InterContinental Valencia",
+      "fechas": "1994 – 1996",
+      "cargo": "Ejecutiva de Ventas B2B y Eventos MICE",
+      "lugar": "Venezuela",
+      "cifra": "",
+      "tareas": [
+        "Venta de grupos, convenciones, salones y banquetes",
+        "Acuerdos con turoperadores, agencias y empresas"
+      ],
+      "montaje": "mesas",
+      "visible": true,
+      "elementos": []
+    }
+  ]
+}
